@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Barbie Christening & 1st Birthday Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.bg{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background-image:url('barbie-bg.jpg.png');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    filter:blur(8px);
+    transform:scale(1.1);
+
+    z-index:-2;
+}
+
+.bg-overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background:rgba(255,105,180,0.25);
+
+    z-index:-1;
+}
+
+/* PAGES */
+
+.page{
+    display:none;
+    min-height:100vh;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+    animation:fadePage .8s ease;
+}
+
+.page.active{
+    display:flex;
+}
+
+@keyframes fadePage{
+    from{
+        opacity:0;
+        transform:translateX(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+/* INTRO */
+
+.intro{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+
+    background:rgba(0,0,0,.25);
+    backdrop-filter:blur(3px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    z-index:9999;
+    animation:introFade 5s forwards;
+}
+
+.intro h1{
+    font-family:'Great Vibes',cursive;
+    font-size:5rem;
+    color:white;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ffd6ea,
+        0 0 40px #ff8cc8;
+}
+
+.intro p{
+    font-size:1.3rem;
+    margin-top:10px;
+    letter-spacing:3px;
+}
+
+@keyframes introFade{
+    0%,80%{
+        opacity:1;
+        visibility:visible;
+    }
+
+    100%{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+.card{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    border-radius:30px;
+    padding:35px;
+    max-width:700px;
+    width:100%;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.title{
+    font-family:'Great Vibes',cursive;
+    font-size:4rem;
+    margin-bottom:20px;
+    color:#fff;
+
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ffd6ea,
+        0 0 40px #ff8cc8;
+}
+
+.name{
+    font-family:'Great Vibes',cursive;
+    font-size:3.5rem;
+    margin:20px 0;
+    color:#fff;
+
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ffd6ea,
+        0 0 40px #ff8cc8;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 30px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(
+        135deg,
+        #ff78c8,
+        #ff4fa0
+    );
+
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    cursor:pointer;
+
+    box-shadow:0 8px 20px rgba(255,79,160,.4);
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+}
+
+.details{
+    line-height:2;
+    font-size:1.1rem;
+}
+
+.gift-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:15px;
+    margin-top:25px;
+}
+
+.gift{
+    background:rgba(255,255,255,.15);
+    padding:20px;
+    border-radius:20px;
+}
+
+.gift span{
+    font-size:2rem;
+    display:block;
+    margin-bottom:10px;
+}
+
+.guidelines{
+    text-align:left;
+    line-height:2;
+    margin-top:20px;
+}
+
+footer{
+    padding:30px;
+    text-align:center;
+}
+
+@media(max-width:768px){
+
+.title{
+    font-size:3rem;
+}
+
+.name{
+    font-size:2.8rem;
+}
+
+.intro h1{
+    font-size:3.5rem;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="bg-overlay"></div>
+
+
+<!-- INTRO PAGE -->
+
+<div class="intro">
+<h1>Happy Birthday</h1>
+<p>IN A BARBIE WORLD ✨</p>
+</div>
+
+<!-- INVITATION PAGE -->
+
+<div id="page1" class="page active">
+
+<div class="card">
+
+<h1 class="title">You Are Invited</h1>
+
+<p>to the Christening & 1st Birthday Celebration of</p>
+
+<div class="name">Panini</div>
+
+<div class="details">
+
+📅 Date: July 20, 2026<br>
+⛪ Church: St. Mary's Parish<br>
+🎉 Reception: Barbie Dream Hall<br>
+🕒 Time: 10:00 AM
+
+</div>
+
+<br><br>
+
+<button class="btn"
+onclick="showPage('page2')">
+View Locations 📍
+</button>
+
+</div>
+
+</div>
+
+<!-- EVENT LOCATION PAGE -->
+
+<div id="page2" class="page">
+
+<div class="card">
+
+<h1 class="title">Event Locations</h1>
+
+<p>Tap the buttons below to view the maps.</p>
+
+<br>
+
+<a href="YOUR_CHURCH_MAP_LINK"
+target="_blank"
+class="btn">
+⛪ Church Location
+</a>
+
+<a href="YOUR_RECEPTION_MAP_LINK"
+target="_blank"
+class="btn">
+🎉 Reception Location
+</a>
+
+<br><br>
+
+<button class="btn"
+onclick="showPage('page3')">
+Next Page ➜
+</button>
+
+</div>
+
+</div>
+
+<!-- GIFT GUIDE PAGE -->
+
+<div id="page3" class="page">
+
+<div class="card">
+
+<h1 class="title">Gift Guide</h1>
+
+<p>Your presence is the greatest gift. If you'd like to bless our little one, here are some suggestions.</p>
+
+<div class="gift-grid">
+
+<div class="gift">
+<span>🧷</span>
+Diapers
+</div>
+
+<div class="gift">
+<span>🍼</span>
+Milk
+</div>
+
+<div class="gift">
+<span>🧸</span>
+Toys
+</div>
+
+<div class="gift">
+<span>💌</span>
+Monetary Gift
+</div>
+
+</div>
+
+<br>
+
+<button class="btn"
+onclick="showPage('page4')">
+RSVP ➜
+</button>
+
+</div>
+
+</div>
+
+<!-- RSVP PAGE -->
+
+<div id="page4" class="page">
+
+<div class="card">
+
+<h1 class="title">RSVP</h1>
+
+<p>We would love to celebrate this special day with you!</p>
+
+<div class="guidelines">
+
+🎀 Please arrive 15 minutes before the ceremony.<br>
+🎀 Kindly RSVP before the deadline.<br>
+🎀 Pink, White or Pastel attire is encouraged.<br>
+🎀 Please supervise children at all times.<br>
+🎀 Bring your smiles and happy hearts!
+
+</div>
+
+<br><br>
+
+<a href="YOUR_GOOGLE_FORM_LINK"
+target="_blank"
+class="btn">
+💖 Confirm Attendance
+</a>
+
+</div>
+
+</div>
+
+<footer>
+Made with 💖 in a Barbie World
+</footer>
+
+<script>
+
+function showPage(pageId){
+
+document.querySelectorAll('.page')
+.forEach(page=>{
+page.classList.remove('active');
+});
+
+document.getElementById(pageId)
+.classList.add('active');
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+}
+
+</script>
+</body>
+</html>
